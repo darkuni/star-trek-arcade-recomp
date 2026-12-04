@@ -67,7 +67,7 @@ type Board struct {
 
 // New builds the board.
 func New(r *assets.ROMs) *Board {
-	b := &Board{ROM: r, DSW1: 0x8d, DSW2: 0x33, FlipY: true, scrambledPC: 0xffff, coinLast: 0xff}
+	b := &Board{ROM: r, DSW1: DefaultDSW1, DSW2: DefaultDSW2, FlipY: true, scrambledPC: 0xffff, coinLast: 0xff}
 	b.Gen = vecgen.New(r.PROMs[:])
 	b.CPU = &z80.CPU{Bus: b}
 	b.Snd = segasound.New(CPUHz, &b.USBRAM, r.SpeechCPU[:], r.SpeechData[:])

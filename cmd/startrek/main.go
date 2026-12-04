@@ -28,6 +28,7 @@ type game struct {
 	set Settings
 
 	menu      menu
+	dips      *dipView
 	toast     string
 	toastTime int
 
@@ -85,6 +86,7 @@ func main() {
 			g.list = append(g.list[:0], s...)
 			g.listSeq++
 		}
+		g.initDips() // saved switches go on the board before it starts
 		g.b.Reset()
 	}
 	if g.gpu, err = gpu.New(g.set.Params()); err != nil {
@@ -165,6 +167,12 @@ func (g *game) Update() error {
 		g.quit = true
 	}
 
+	// DIP switch screen (from the menu): the game stays paused.
+	if g.dipsOpen() {
+		g.setCapture(false)
+		g.dipInput(ps)
+		return nil
+	}
 	if g.menu.open {
 		g.setCapture(false)
 		g.menuInput(ps)
@@ -246,6 +254,10 @@ func (g *game) Update() error {
 func (g *game) Draw(screen *ebiten.Image) {
 	if g.err != "" {
 		ebitenutil.DebugPrintAt(screen, g.err, 20, 20)
+		return
+	}
+	if g.dipsOpen() {
+		g.drawDips(screen)
 		return
 	}
 	w, h := screen.Bounds().Dx(), screen.Bounds().Dy()

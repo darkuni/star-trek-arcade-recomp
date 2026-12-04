@@ -27,6 +27,8 @@ type Settings struct {
 	SpinSpeed  int  `json:"spin_speed"` // spinner sensitivity, 20..300
 	InvertY    bool `json:"reverse_spinner"`
 	Fullscreen bool `json:"fullscreen"`
+	DSW1       *int `json:"dsw1,omitempty"` // DIP switch banks (see the DIP SWITCHES screen)
+	DSW2       *int `json:"dsw2,omitempty"`
 }
 
 func defaultSettings() Settings {
@@ -158,10 +160,13 @@ func (g *game) buildMenu() {
 		{name: "SPINNER SPEED", kind: kLevel, val: &s.SpinSpeed, min: 20, max: 300},
 		{name: "REVERSE SPINNER", kind: kToggle, on: &s.InvertY},
 		{name: "FULL SCREEN", kind: kToggle, on: &s.Fullscreen},
+		{name: "DIP SWITCHES", kind: kAction, act: func(g *game) { g.openDips() }},
 		{name: "RESET TO DEFAULTS", kind: kAction, act: func(g *game) {
 			inv, fs, sp := g.set.InvertY, g.set.Fullscreen, g.set.SpinSpeed
+			d1, d2 := g.set.DSW1, g.set.DSW2
 			g.set = defaultSettings()
 			g.set.InvertY, g.set.Fullscreen, g.set.SpinSpeed = inv, fs, sp
+			g.set.DSW1, g.set.DSW2 = d1, d2 // the DIP screen has its own DEFAULTS
 		}},
 		{name: "QUIT", kind: kAction, act: func(g *game) { g.quit = true }},
 	}
@@ -170,6 +175,7 @@ func (g *game) buildMenu() {
 // cycleLook steps VECTOR MONITOR -> CLEAN LINES -> VECTOR MONITOR.
 func (g *game) cycleLook() {
 	keep := g.set
+	defer func() { g.set.DSW1, g.set.DSW2 = keep.DSW1, keep.DSW2 }()
 	if g.set.look() == "VECTOR MONITOR" {
 		g.set = cleanSettings(defaultSettings())
 	} else {

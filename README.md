@@ -27,6 +27,14 @@ Put `startrek.zip` (MAME `startrek` set) next to the program. Files are matched 
 **Gamepad:** left stick or D-pad = spinner, A / RT = fire, B / LT = photon, X = impulse, Y = warp,
 Start = start, Select = coin, right bumper = menu, hold Select + Start to quit.
 
+## DIP switches
+
+**DIP SWITCHES** in the settings menu (Esc) opens the board's switch banks, drawn as they sit on the PCB: click any
+switch to flip it, or click a setting to step through its values (each one lists the switches it uses; the settings
+come from MAME's `segag80v` driver). Press **RESET** after a change so the game starts up with the new switches;
+**DEFAULTS** puts the factory settings back. Esc goes back to the menu. Keyboard: arrows move, Enter changes.
+Gamepad: D-pad moves, A changes, B goes back. The switches are saved with your settings.
+
 ## Status
 
 - Z80 main board (315-0064 security chip, wait states, multiplier, spinner, interrupts) and Sega vector
