@@ -6,7 +6,7 @@ import (
 
 	"github.com/hajimehoshi/ebiten/v2"
 
-	"startrek/internal/vecrender"
+	"github.com/darkuni/star-trek-arcade-recomp/internal/vecrender"
 )
 
 // GPU is the real-time renderer. Same model as Soft: Gaussian beam strokes

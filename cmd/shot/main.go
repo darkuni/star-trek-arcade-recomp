@@ -12,9 +12,9 @@ import (
 	"sort"
 	"strconv"
 
-	"startrek/internal/assets"
-	"startrek/internal/board"
-	"startrek/internal/vecrender"
+	"github.com/darkuni/star-trek-arcade-recomp/internal/assets"
+	"github.com/darkuni/star-trek-arcade-recomp/internal/board"
+	"github.com/darkuni/star-trek-arcade-recomp/internal/vecrender"
 )
 
 func main() {

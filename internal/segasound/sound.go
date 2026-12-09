@@ -5,8 +5,8 @@
 package segasound
 
 import (
-	"startrek/internal/mcs48"
-	"startrek/internal/sp0250"
+	"github.com/darkuni/star-trek-arcade-recomp/internal/mcs48"
+	"github.com/darkuni/star-trek-arcade-recomp/internal/sp0250"
 )
 
 // SampleRate is the mixer output rate.

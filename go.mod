@@ -1,4 +1,4 @@
-module startrek
+module github.com/darkuni/star-trek-arcade-recomp
 
 go 1.24
 

@@ -1,6 +1,6 @@
 package board
 
-import "startrek/internal/dipui"
+import "github.com/darkuni/star-trek-arcade-recomp/internal/dipui"
 
 // Factory DIP settings (MAME startrek driver): upright, demo sounds on,
 // 4 photon torpedoes, easy, bonus at 30000; 1 coin 1 credit on both chutes.

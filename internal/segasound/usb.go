@@ -3,7 +3,7 @@ package segasound
 import (
 	"math"
 
-	"startrek/internal/mcs48"
+	"github.com/darkuni/star-trek-arcade-recomp/internal/mcs48"
 )
 
 // Universal Sound Board (MAME segausb.cpp, Aaron Giles, non-netlist model):

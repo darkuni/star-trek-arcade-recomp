@@ -1,4 +1,4 @@
-package main
+package cabinet
 
 import (
 	"encoding/binary"
@@ -36,12 +36,19 @@ const (
 	audioSilence  = sampleRate / 200 // 5 ms of silence per read while priming
 )
 
-func newAudio() *audioOut {
+// newAudio plays through ctx (nil: a new context at sampleRate). The mixer
+// renders at sampleRate; another rate plays silent.
+func newAudio(ctx *audio.Context) *audioOut {
 	a := &audioOut{vol: 1}
 	if os.Getenv("STARTREK_NOAUDIO") != "" {
 		return a // silent (no audio device needed)
 	}
-	ctx := audio.NewContext(sampleRate)
+	if ctx == nil {
+		ctx = audio.NewContext(sampleRate)
+	}
+	if ctx.SampleRate() != sampleRate {
+		return a
+	}
 	p, err := ctx.NewPlayerF32(a)
 	if err != nil {
 		return a
@@ -119,4 +126,13 @@ func (a *audioOut) clear() {
 	a.buf = a.buf[:0]
 	a.primed = false
 	a.mu.Unlock()
+}
+
+// close stops the player.
+func (a *audioOut) close() {
+	if a.player != nil {
+		a.player.Pause()
+		_ = a.player.Close()
+		a.player = nil
+	}
 }

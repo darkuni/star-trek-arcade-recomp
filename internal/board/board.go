@@ -6,11 +6,11 @@
 package board
 
 import (
-	"startrek/internal/assets"
-	"startrek/internal/segasound"
-	"startrek/internal/vecgen"
-	"startrek/internal/vecrender"
-	"startrek/internal/z80"
+	"github.com/darkuni/star-trek-arcade-recomp/internal/assets"
+	"github.com/darkuni/star-trek-arcade-recomp/internal/segasound"
+	"github.com/darkuni/star-trek-arcade-recomp/internal/vecgen"
+	"github.com/darkuni/star-trek-arcade-recomp/internal/vecrender"
+	"github.com/darkuni/star-trek-arcade-recomp/internal/z80"
 )
 
 // Timing.

@@ -1,4 +1,4 @@
-package main
+package cabinet
 
 import (
 	"image"
@@ -6,7 +6,7 @@ import (
 	"github.com/hajimehoshi/ebiten/v2"
 	"github.com/hajimehoshi/ebiten/v2/inpututil"
 
-	"startrek/internal/dipui"
+	"github.com/darkuni/star-trek-arcade-recomp/internal/dipui"
 )
 
 // The DIP switch screen opens from the settings menu. It is a pixel screen
@@ -22,7 +22,7 @@ type dipView struct {
 	prevKeys [4]bool
 }
 
-func (g *game) initDips() {
+func (g *Cabinet) initDips() {
 	if g.b == nil {
 		return
 	}
@@ -45,9 +45,9 @@ func (g *game) initDips() {
 	}
 }
 
-func (g *game) dipsOpen() bool { return g.dips != nil && g.dips.s.Open }
+func (g *Cabinet) dipsOpen() bool { return g.dips != nil && g.dips.s.Open }
 
-func (g *game) openDips() {
+func (g *Cabinet) openDips() {
 	if g.dips == nil {
 		g.say("NO ROMS")
 		return
@@ -63,7 +63,7 @@ func (d *dipView) canvasPos(x, y int) (int, int) {
 }
 
 // dipInput handles the DIP screen while it is open (the game stays paused).
-func (g *game) dipInput(ps padState) {
+func (g *Cabinet) dipInput(ps padState) {
 	d, s := g.dips, g.dips.s
 	k := inpututil.IsKeyJustPressed
 	if k(ebiten.KeyEscape) || k(ebiten.KeyTab) || ps.backEdge || ps.menuEdge {
@@ -98,7 +98,7 @@ func (g *game) dipInput(ps padState) {
 
 // drawDips draws the DIP screen over the whole window, scaled by a whole
 // number, centred.
-func (g *game) drawDips(screen *ebiten.Image) {
+func (g *Cabinet) drawDips(screen *ebiten.Image) {
 	d := g.dips
 	d.s.Frames = g.ticks
 	d.s.Draw(d.canvas)

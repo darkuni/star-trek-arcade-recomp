@@ -6,7 +6,7 @@
 // tube coordinates - never pixels.
 package vecgen
 
-import "startrek/internal/vecrender"
+import "github.com/darkuni/star-trek-arcade-recomp/internal/vecrender"
 
 // Clocks (Hz).
 const (
