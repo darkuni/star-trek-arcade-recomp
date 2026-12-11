@@ -9,6 +9,7 @@ package cabinet
 import (
 	"errors"
 	"fmt"
+	"github.com/darkuni/star-trek-arcade-recomp/internal/hiscore"
 	"math"
 	"os"
 	"path/filepath"
@@ -61,6 +62,8 @@ type Cabinet struct {
 	// screen; ownFS is the standalone program's own full-screen choice
 	embedded bool
 	ownFS    bool
+
+	hi *hiscore.Table // the high-score table, kept between sessions
 }
 
 // Name is the game's title; ROMZip the MAME set it needs.
@@ -126,6 +129,12 @@ func New(opt Options) (*Cabinet, error) {
 	}
 	g.buildMenu()
 	g.audio = newAudio(opt.Audio)
+	{
+		mem := g.b.RAM[:] // MAME hiscore.dat's startrek entry
+		g.hi = hiscore.New("startrek",
+			hiscore.Region{Mem: mem, Off: 0x110, Len: 0x72, Start: 0x25, End: 0x31},
+			hiscore.Region{Mem: mem, Off: 0x18b, Len: 0x1b, Start: 0x53, End: 0x50})
+	}
 	g.applySettings()
 	return g, nil
 }
@@ -289,6 +298,7 @@ func (g *Cabinet) Update() error {
 	in.Service = k(ebiten.Key9)
 
 	g.b.RunCycles(board.CPUHz / tps)
+	g.hi.Frame()
 	g.samples = g.b.Snd.TakeSamples(g.samples[:0])
 	g.audio.push(g.samples)
 	return nil
